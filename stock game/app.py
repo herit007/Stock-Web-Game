@@ -6,10 +6,10 @@ import random
 import os
 
 # --- 🎯 ACTION REQUIRED: REPLACE THESE PLACEHOLDERS WITH YOUR ACTUAL CREDENTIALS 🎯 ---
-DB_USER = 'root'
-DB_PASSWORD = '123456'
-DB_NAME = 'market_game_db'
-DB_HOST = 'localhost' 
+DB_USER = 'YOUR_USER_NAME'
+DB_PASSWORD = 'YOUR_PASSWORD'
+DB_NAME = 'YOUR_DB_NAME'
+DB_HOST = 'YOUR_HOST_NAME' 
 DB_PORT = 3306
 # -------------------------------------------------------------------------------------
 
@@ -445,3 +445,4 @@ if __name__ == '__main__':
     
     # Run the Flask app
     app.run(debug=True)
+
