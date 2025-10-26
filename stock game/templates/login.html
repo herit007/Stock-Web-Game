@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Market Simulator - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .login-card {
+            background-color: #1f2937; /* Darker blue-gray */
+            border: 1px solid #374151;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <div class="login-card p-8 rounded-xl w-full max-w-md">
+        <h1 class="text-4xl font-extrabold text-center text-teal-400 mb-6">
+            Virtual Trading Floor
+        </h1>
+        <p class="text-gray-400 text-center mb-8">
+            Enter your trader name to begin your financial journey (or create a new profile).
+        </p>
+
+        <!-- Display error message if present -->
+        {% if error %}
+            <div class="bg-red-900 bg-opacity-50 border border-red-700 text-red-300 p-3 rounded-lg mb-4 text-center">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <div class="mb-6">
+                <label for="username" class="block text-sm font-medium text-gray-300 mb-2">Trader Name</label>
+                <input type="text" id="username" name="username" required
+                       class="w-full p-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:border-teal-500 focus:ring focus:ring-teal-500 focus:ring-opacity-50"
+                       placeholder="e.g., The Wolf of Wall Street" autocomplete="off">
+            </div>
+            
+            <button type="submit" 
+                    class="w-full py-3 px-4 rounded-lg text-lg font-bold shadow-xl 
+                           bg-green-600 hover:bg-green-700 transition duration-150 ease-in-out">
+                Start Trading!
+            </button>
+        </form>
+
+        <p class="mt-8 text-xs text-gray-500 text-center">
+            Your progress and portfolio are saved securely.
+        </p>
+    </div>
+
+</body>
+</html>
